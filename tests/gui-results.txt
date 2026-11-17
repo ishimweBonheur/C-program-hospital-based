@@ -1,0 +1,54 @@
+GUI harness starting
+GTK initialized
+Window created
+Dialog: Register patient (handled=0, fields=0)
+Filled 10 fields
+Dialog:  (handled=1, fields=10)
+Dialog: Register patient (handled=0, fields=0)
+Filled 10 fields
+Dialog:  (handled=1, fields=10)
+PASS: GTK patient form, save, duplicate error and table refresh
+Dialog: Add doctor (handled=0, fields=0)
+Filled 4 fields
+Dialog:  (handled=1, fields=4)
+PASS: GTK doctor form and all seven weekday checkboxes
+Dialog: Schedule appointment (handled=0, fields=0)
+Filled 4 fields
+Dialog:  (handled=1, fields=4)
+Dialog: Complete appointment (handled=0, fields=0)
+Filled 1 fields
+Dialog:  (handled=1, fields=1)
+PASS: GTK schedule and complete forms
+Dialog: Record completed visit (handled=0, fields=0)
+Filled 5 fields
+Dialog:  (handled=1, fields=5)
+PASS: GTK medical form and patient history filter
+Dialog: Admit patient (handled=0, fields=0)
+Filled 4 fields
+Dialog:  (handled=1, fields=4)
+Dialog: Discharge patient (handled=0, fields=0)
+Filled 2 fields
+Dialog:  (handled=1, fields=2)
+PASS: GTK admission and discharge forms
+Dialog: Generate bill (handled=0, fields=0)
+Filled 3 fields
+Dialog:  (handled=1, fields=3)
+Dialog: Itemized bill (handled=1, fields=3)
+Dialog: Apply discount (handled=0, fields=0)
+Filled 3 fields
+Dialog:  (handled=1, fields=3)
+Dialog: Discounted bill (handled=1, fields=3)
+Dialog: Mark bill paid (handled=0, fields=0)
+Filled 1 fields
+Dialog:  (handled=1, fields=1)
+PASS: GTK bill, itemized popup, discount and payment
+Dialog: Itemized bill (handled=1, fields=0)
+Dialog:  (handled=1, fields=0)
+PASS: Selected bill popup and actual text export
+PASS: All nine populated GTK pages and date history filter
+Dialog: Register patient (handled=0, fields=0)
+Filled 10 fields
+Dialog:  (handled=1, fields=10)
+PASS: Failed save rolls back patient and audit changes
+PASS: GTK operations persisted and reloaded
+GUI smoke: all nine pages rendered

@@ -1,0 +1,52 @@
+window {
+    background-color: #F4F8F9;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.sidebar {
+    background-color: #123C46;
+    padding: 20px 12px;
+}
+
+.brand {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.nav-button {
+    background: transparent;
+    background-image: none;
+    color: #d9e5f2;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 15px;
+    box-shadow: none;
+}
+
+.nav-button:hover {
+    background-color: #167D8D;
+    color: white;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #123C46;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    border: 1px solid #e3e9f0;
+    border-radius: 12px;
+    padding: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #183b56;
+}
+
+button { padding: 8px 12px; }
+treeview { background: white; }
+entry, textview { color: #183b46; }

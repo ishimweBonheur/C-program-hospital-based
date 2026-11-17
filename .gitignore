@@ -1,0 +1,9 @@
+build/
+*.exe
+*.dll
+.tools/
+__pycache__/
+data/*.dat*
+exports/**/*.txt
+data/CURRENT
+data/generation-*/

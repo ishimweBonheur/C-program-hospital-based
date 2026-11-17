@@ -1,0 +1,89 @@
+gcc -Iinclude -IC:/msys64/ucrt64/bin/../include/gtk-3.0 -IC:/msys64/ucrt64/bin/../include/pango-1.0 -IC:/msys64/ucrt64/bin/../include -IC:/msys64/ucrt64/bin/../include/harfbuzz -IC:/msys64/ucrt64/bin/../include/cairo -IC:/msys64/ucrt64/bin/../include/freetype2 -IC:/msys64/ucrt64/bin/../include/pixman-1 -IC:/msys64/ucrt64/bin/../include/gdk-pixbuf-2.0 -IC:/msys64/ucrt64/bin/../include/libpng16 -IC:/msys64/ucrt64/bin/../include/webp -DLIBDEFLATE_DLL -IC:/msys64/ucrt64/bin/../include/atk-1.0 -IC:/msys64/ucrt64/bin/../include/fribidi -IC:/msys64/ucrt64/bin/../include/glib-2.0 -IC:/msys64/ucrt64/bin/../lib/glib-2.0/include -std=c11 -Wall -Wextra -Wpedantic -g tests/test_core.c src/patients/patients.c src/doctors/doctors.c src/appointments/appointments.c src/medical/medical.c src/admissions/admissions.c src/billing/billing.c src/billing/insurance.c src/billing/discounts.c src/history/history.c src/reports/reports.c src/storage/storage.c src/utils/validation.c src/utils/date_utils.c -LC:/msys64/ucrt64/bin/../lib -lgtk-3 -lgdk-3 -lgdi32 -limm32 -lshell32 -lole32 -luuid -lwinmm -ldwmapi -lsetupapi -lcfgmgr32 -lhid -lwinspool -lcomctl32 -lcomdlg32 -lpangocairo-1.0 -lpangowin32-1.0 -lpango-1.0 -lcairo-gobject -lcairo -lharfbuzz -lgdk_pixbuf-2.0 -latk-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lintl -lz -lm -o build/test_core.exe
+gcc -Iinclude -IC:/msys64/ucrt64/bin/../include/gtk-3.0 -IC:/msys64/ucrt64/bin/../include/pango-1.0 -IC:/msys64/ucrt64/bin/../include -IC:/msys64/ucrt64/bin/../include/harfbuzz -IC:/msys64/ucrt64/bin/../include/cairo -IC:/msys64/ucrt64/bin/../include/freetype2 -IC:/msys64/ucrt64/bin/../include/pixman-1 -IC:/msys64/ucrt64/bin/../include/gdk-pixbuf-2.0 -IC:/msys64/ucrt64/bin/../include/libpng16 -IC:/msys64/ucrt64/bin/../include/webp -DLIBDEFLATE_DLL -IC:/msys64/ucrt64/bin/../include/atk-1.0 -IC:/msys64/ucrt64/bin/../include/fribidi -IC:/msys64/ucrt64/bin/../include/glib-2.0 -IC:/msys64/ucrt64/bin/../lib/glib-2.0/include -std=c11 -Wall -Wextra -Wpedantic -g tests/test_gui.c src/admissions/admission_form.c src/admissions/admission_view.c src/admissions/admissions.c src/admissions/discharge_form.c src/app/sidebar.c src/app/window.c src/appointments/appointment_form.c src/appointments/appointment_table.c src/appointments/appointments.c src/billing/billing.c src/billing/billing_table.c src/billing/billing_view.c src/billing/discounts.c src/billing/insurance.c src/dashboard/dashboard.c src/doctors/doctor_form.c src/doctors/doctor_table.c src/doctors/doctors.c src/history/history.c src/history/history_view.c src/medical/medical.c src/medical/medical_form.c src/medical/medical_history.c src/patients/patient_form.c src/patients/patient_table.c src/patients/patients.c src/reports/report_view.c src/reports/reports.c src/storage/storage.c src/utils/date_utils.c src/utils/dialogs.c src/utils/validation.c -LC:/msys64/ucrt64/bin/../lib -lgtk-3 -lgdk-3 -lgdi32 -limm32 -lshell32 -lole32 -luuid -lwinmm -ldwmapi -lsetupapi -lcfgmgr32 -lhid -lwinspool -lcomctl32 -lcomdlg32 -lpangocairo-1.0 -lpangowin32-1.0 -lpango-1.0 -lcairo-gobject -lcairo -lharfbuzz -lgdk_pixbuf-2.0 -latk-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lintl -lz -lm -o build/test_gui.exe
+./build/test_core.exe
+PASS: Missing data files load an empty store
+PASS: Leap date accepted
+PASS: Invalid leap date rejected
+PASS: Malformed date rejected
+PASS: Age and elapsed days calculated
+PASS: Numeric validation rejects NaN, infinity and text
+PASS: Register patient with full details
+PASS: Reject duplicate patient ID
+PASS: Reject empty name
+PASS: Reject future birth date
+PASS: Reject nondigit phone
+PASS: Register private insurance patient
+PASS: Register uninsured patient
+PASS: Add doctor
+PASS: Reject duplicate doctor
+PASS: Reject zero fee
+PASS: Reject doctor without available days
+PASS: Add restricted-day doctor
+PASS: Reject nonexistent patient
+PASS: Reject nonexistent doctor
+PASS: Reject unavailable weekday
+PASS: Reject invalid hourly slot
+PASS: Schedule valid appointment
+PASS: Reject doctor slot conflict
+PASS: Reject removal with scheduled appointment
+PASS: Cancel appointment
+PASS: Reuse cancelled slot
+PASS: Reject visit for scheduled appointment
+PASS: Complete appointment
+PASS: Reject completed appointment transition
+PASS: Reject empty diagnosis
+PASS: Reject same-day follow-up
+PASS: Reject invalid prescription days
+PASS: Save completed visit with multiple medicines
+PASS: Reject duplicate medical record
+PASS: Admit patient
+PASS: Reject occupied bed
+PASS: Reject invalid bed number
+PASS: Reject duplicate admission
+PASS: Reject removal of admitted patient
+PASS: Reject final bill during active stay
+PASS: Reject discharge before admission
+PASS: Discharge and calculate days
+PASS: Released bed can be allocated
+PASS: Same-day discharge has zero nights
+PASS: Generate public insurance bill
+PASS: Consultation and General ward charges exact
+PASS: Public covers 50 percent
+PASS: Completed visits and stays are not billed twice
+PASS: Reject removal with unpaid bill
+PASS: Reject discount below minimum without changes
+PASS: Reject discount above maximum
+PASS: Reject unrecognized discount reason
+PASS: Apply minimum discount
+PASS: Maximum discount replaces earlier discount
+PASS: Mark bill paid
+PASS: Reject discount on paid bill
+PASS: Reject duplicate payment
+PASS: Remove eligible patient and retain history
+PASS: Removed IDs cannot be reused
+PASS: Private insurance bill
+PASS: Uninsured bill
+PASS: Reject negative charge
+PASS: Reject nonfinite charge
+PASS: ICU ward stay
+PASS: Maternity ward stay
+PASS: Paediatric ward stay
+PASS: Exact remaining ward rates
+PASS: Additional appointment for history
+PASS: Another appointment for report
+PASS: Report uses stored data
+PASS: Export report text
+PASS: Bill includes itemization and payable
+PASS: Export bill text
+PASS: Reject export traversal
+PASS: Save every entity in one transaction
+PASS: Reload every entity
+PASS: Persist all records byte for byte
+PASS: Persistence survives a new process
+PASS: Reject corrupt data without partial load
+PASS: Saving a new complete generation recovers test data
+PASS: Reject incomplete generation
+PASS: Cannot save through a file used as directory
+PASS: History capacity blocks mutation safely
+
+84 checks passed. Isolated artifacts: C:\Users\ishim\AppData\Local\Temp\hospital-tests-IR0QY3
