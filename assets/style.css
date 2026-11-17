@@ -50,3 +50,13 @@ window {
 button { padding: 8px 12px; }
 treeview { background: white; }
 entry, textview { color: #183b46; }
+
+.metric-card, .report-panel {
+    background-color: white;
+    border: 1px solid #dce9e9;
+    border-radius: 10px;
+    padding: 16px;
+}
+.metric-caption { color: #537078; font-size: 12px; }
+.metric-value { color: #0d6973; font-size: 19px; font-weight: bold; }
+.section-title { color: #123c46; font-size: 16px; font-weight: bold; }

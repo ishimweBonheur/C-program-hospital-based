@@ -52,7 +52,9 @@ bool bill_pay(Store *s,const char *id,char *e) {
     if(b->paid) return fail(e,"Bill is already paid.");
     if(!history_room(s,e)) return false;
     b->paid=1;
-    history_add(s,b->patient,"","Mark bill paid");
+    char operation[LONG_TEXT];
+    g_snprintf(operation,sizeof operation,"Mark bill paid: %s",b->id);
+    history_add(s,b->patient,"",operation);
     return true;
 }
 char *bill_text(const Bill *b) {

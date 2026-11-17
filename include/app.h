@@ -2,7 +2,9 @@
 #define HOSPITAL_APP_H
 #include <gtk/gtk.h>
 #include "models.h"
-typedef struct {
+#include "hospital.h"
+typedef struct
+{
     Store *store;
     GtkWidget *window, *content, *table;
     int page;
@@ -15,7 +17,7 @@ void admissions_page(AppContext *ctx, GtkWidget *box);
 void discharge_form_show(AppContext *ctx);
 GtkWidget *sidebar_create(AppContext *ctx);
 extern const char *const page_names[9];
-void window_activate(GtkApplication *app,gpointer data);
+void window_activate(GtkApplication *app, gpointer data);
 void appointment_form_show(AppContext *ctx);
 void appointment_cancel_show(AppContext *ctx);
 void appointment_complete_show(AppContext *ctx);
@@ -26,18 +28,21 @@ void bill_pay_show(AppContext *ctx);
 void bill_discount_show(AppContext *ctx);
 void bill_open_show(AppContext *ctx);
 void bill_export_show(AppContext *ctx);
-void dashboard_page(AppContext *ctx,GtkWidget *box);
+void dashboard_page(AppContext *ctx, GtkWidget *box);
+GtkWidget *dashboard_charts(const ReportStats *stats);
+GtkWidget *dashboard_cards(const ReportStats *stats);
 void doctor_form_show(AppContext *ctx);
 void doctor_remove_show(AppContext *ctx);
 void doctors_page(AppContext *ctx, GtkWidget *box);
-void history_page(AppContext *ctx,GtkWidget *box);
+void history_page(AppContext *ctx, GtkWidget *box);
 void medical_form_show(AppContext *ctx);
-void medical_page(AppContext *ctx,GtkWidget *box);
+void medical_page(AppContext *ctx, GtkWidget *box);
 void patient_form_show(AppContext *ctx);
 void patient_remove_show(AppContext *ctx);
 void patients_page(AppContext *ctx, GtkWidget *box);
-void reports_page(AppContext *ctx,GtkWidget *box);
-typedef struct {
+void reports_page(AppContext *ctx, GtkWidget *box);
+typedef struct
+{
     const char *label, *choices, *initial;
     int limit;
 } Field;

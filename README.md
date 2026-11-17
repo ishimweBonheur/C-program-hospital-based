@@ -17,7 +17,22 @@ The executable is `dist/hospital.exe`. Run from the project root so the relative
 
 `make clean` removes only compiled outputs. `make rebuild` performs a clean build. The Makefile discovers every `src/*.c` file and tracks header dependencies. Do not build `main.c` alone with the VS Code single-file runner.
 
-For the automated GTK form tests, build `make build/test_gui.exe`, then run `C:/msys64/ucrt64/bin/python.exe tests/run_gui.py` from PowerShell. The harness opens real GTK dialogs and uses temporary data. Python is needed only for this test runner, not the application.
+Run `make report-test` for the current dashboard/report checks. They use temporary storage, exercise empty and populated charts, Refresh, text export, known totals and production startup, and verify production data/export hashes. Results and screenshots go into ignored `build/`. `make test` runs these checks when the older core test sources are absent. Python is needed only for testing, not the application.
+
+## Dashboard and reports
+
+The dashboard has eight live statistics cards and four Cairo charts. The Reports page uses the same `report_calculate` snapshot, with patient/appointment tables, ward occupancy, finances, insurance coverage, diagnosis and doctor rankings. Refresh recalculates from the current Store. Export report retains `exports/reports/hospital_report.txt`, with headings, aligned financial values, ward totals, insurance categories and monthly revenue.
+
+- Patient donut: current statuses of patients whose removed flag is clear.
+- Seven-day appointments: exact appointment dates, including today, excluding cancellations.
+- Six-month revenue: paid bill payable amounts, after insurance and discounts, grouped by payment month. The current month is included and may be incomplete.
+- Ward bars: current undischarged admissions divided by configured ward capacities. Overall occupancy divides occupied beds by total capacity.
+
+Bills retain their existing binary layout. New payment audit entries include the bill ID. Older patient-only payment entries are used only when exactly one payment event and one paid bill identify a unique match. Ambiguous or missing payment dates are shown as an undated amount and excluded from the monthly trend, while remaining in total revenue. This avoids inventing historical dates or counting payments twice. Insurance coverage is the recorded coverage across all bills; it does not imply insurer reimbursement was received. Patient counts exclude removed patients; clinical and doctor rankings retain historical records. Ties select the first recorded entry.
+
+Verification on 17 November 2026: MSYS2 UCRT64 build succeeded; empty/populated Cairo rendering and GTK checks passed with warnings treated as fatal. The archived regression sources also passed 84 core checks and 10 GTK workflow groups using temporary data. One obsolete text-layout assertion was adapted to check the shared statistics API. All 16 existing data/export files remained unchanged by SHA-256 comparison. Evidence is in `build/report-results.txt`, `build/dashboard-regression-results.txt` and `build/dashboard-final-checks.log`.
+
+The running old executable was preserved as `dist/hospital-previous.exe` because Windows held it open. The new application is `dist/hospital.exe`.
 
 ## Using the application
 
@@ -65,4 +80,4 @@ The `Store` owns fixed arrays of structures. Feature functions accept a pointer 
 
 The thesis-style DOCX report and standalone GTK runtime distribution remain the later submission stage described in the supplied brief. This build uses the locally installed GTK DLLs; it is not yet a standalone installer. No report or screenshot has been fabricated.
 
-See [the actual folder tree](docs/folder-tree.md), [architecture notes](docs/architecture.md) and [recorded test results](tests/test_results.md).
+The flat source layout remains unchanged: dashboard charts live in `src/dashboard.c`, shared report calculations and report UI/export in `src/reports.c`, payment audit details in `src/billing.c`, and styling in `assets/style.css`. No external chart library is required.
