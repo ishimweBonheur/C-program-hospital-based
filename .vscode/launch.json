@@ -2,23 +2,6 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Hospital GTK debugger",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/dist/windows/hospital.exe",
-      "cwd": "${workspaceFolder}",
-      "args": [],
-      "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
-      "environment": [
-        {
-          "name": "PATH",
-          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
-        }
-      ],
-      "preLaunchTask": "Build hospital (GTK 3)"
-    },
-    {
       "name": "C/C++ Runner: Debug Session",
       "type": "cppdbg",
       "request": "launch",

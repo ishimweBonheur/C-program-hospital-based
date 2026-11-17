@@ -9,7 +9,7 @@ import tempfile
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--log', default='gui-results.txt', help='Log filename inside tests/')
-parser.add_argument('--executable', default='dist/windows/hospital.exe', help='Application executable to smoke-test')
+parser.add_argument('--executable', default='dist/hospital.exe', help='Application executable to smoke-test')
 args = parser.parse_args()
 if Path(args.log).name != args.log:
     parser.error('--log must be a filename, without directories')

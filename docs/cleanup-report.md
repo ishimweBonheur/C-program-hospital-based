@@ -1,3 +1,5 @@
+> Historical record: paths and remaining-work statements below describe the earlier cleanup. See folder-tree.md for the current structure and restructure-report.md for current verification.
+
 # Approved project cleanup
 
 ## Changes made

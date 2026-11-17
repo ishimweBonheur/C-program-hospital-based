@@ -1,5 +1,30 @@
 # Architecture and requirement mapping
 
+`main.c` calls `app_run`. `src/app.c` owns application lifetime, the window, sidebar and nine-page dispatch. Each feature file contains its business operations, GTK forms and tables. Business functions still operate on `Store`; the UI coordinates save and rollback through `src/ui.c`.
+
+| Feature | Implementation |
+|---|---|
+| Dashboard | `src/dashboard.c` |
+| Patients and removal | `src/patients.c` |
+| Doctors and availability | `src/doctors.c` |
+| Appointments | `src/appointments.c` |
+| Medical visits and prescriptions | `src/medical.c` |
+| Admissions, wards and discharge | `src/admissions.c` |
+| Billing, insurance, discounts and payment | `src/billing.c` |
+| Activity history and filters | `src/history.c` |
+| Reports and export | `src/reports.c` |
+| Atomic storage and integrity validation | `src/storage.c` |
+| Validation and calendar arithmetic | `src/utils.c` |
+| Shared GTK dialogs, tables and rollback | `src/ui.c` |
+
+The five headers in `include/` expose shared declarations. Feature-local callbacks remain in their implementation files. Record structures, limits, binary serialization and generation-based recovery are preserved. Runtime paths remain relative to the project root; use `run.cmd` or `make run`. The CSS path is `assets/style.css` and the executable is `dist/hospital.exe`.
+
+## Previous architecture notes (historical)
+
+The following preserves the original design explanation and prior file mapping. Its nested paths describe the structure before the 17 November 2026 consolidation.
+
+# Architecture and requirement mapping
+
 | Assignment | Business functions | GTK interface |
 |---|---|---|
 | 1–2 Patients | `patients/patients.c` | `patient_form.c`, `patient_table.c` |

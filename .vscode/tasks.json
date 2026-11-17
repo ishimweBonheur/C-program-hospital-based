@@ -5,22 +5,15 @@
       "label": "Build hospital (GTK 3)",
       "type": "process",
       "command": "C:/msys64/usr/bin/make.exe",
-      "args": [
-        "-j4"
-      ],
+      "args": ["-j4"],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
           "PATH": "C:/msys64/ucrt64/bin;C:/msys64/usr/bin;${env:PATH}"
         }
       },
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": [
-        "$gcc"
-      ]
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": ["$gcc"]
     }
   ]
 }

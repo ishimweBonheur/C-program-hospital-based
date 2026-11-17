@@ -1,13 +1,5 @@
 #include "app.h"
-#include "../src/app/window.h"
-#include "../src/patients/patient_form.h"
-#include "../src/doctors/doctor_form.h"
-#include "../src/appointments/appointment_form.h"
-#include "../src/medical/medical_form.h"
-#include "../src/admissions/admission_form.h"
-#include "../src/admissions/discharge_form.h"
-#include "../src/billing/billing_view.h"
-#include "../src/storage/storage.h"
+#include "hospital.h"
 #include <string.h>
 #include <stdio.h>
 #include <glib/gstdio.h>

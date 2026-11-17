@@ -1,0 +1,2 @@
+GUI smoke: all nine pages rendered
+SHA-256 verified: all 16 existing data/export files unchanged.

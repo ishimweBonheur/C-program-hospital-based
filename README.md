@@ -1,6 +1,6 @@
 # Hospital Patient Management System
 
-A C11 / GTK 3 desktop university project. The original dashboard and sidebar have been separated into feature modules, and all ten functional sections of the supplied assignment have been implemented.
+A C11 / GTK 3 desktop university project. The application is organized into a flat set of feature modules, and all ten functional sections of the supplied assignment have been implemented.
 
 ## Build and run
 
@@ -13,9 +13,9 @@ make test
 make run
 ```
 
-The executable is `dist/windows/hospital.exe`. Run from the project root so the relative `assets/`, `data/` and `exports/` paths resolve correctly. `run.cmd` also sets the installed UCRT64 runtime path and runs from the correct directory. It assumes MSYS2 is installed at `C:\msys64`.
+The executable is `dist/hospital.exe`. Run from the project root so the relative `assets/`, `data/` and `exports/` paths resolve correctly. `run.cmd` also sets the installed UCRT64 runtime path and runs from the correct directory. It assumes MSYS2 is installed at `C:\msys64`.
 
-`make clean` removes only compiled outputs. `make rebuild` performs a clean build. The Makefile discovers every `src/*/*.c` file and tracks header dependencies. Do not build `main.c` alone with the VS Code single-file runner.
+`make clean` removes only compiled outputs. `make rebuild` performs a clean build. The Makefile discovers every `src/*.c` file and tracks header dependencies. Do not build `main.c` alone with the VS Code single-file runner.
 
 For the automated GTK form tests, build `make build/test_gui.exe`, then run `C:/msys64/ucrt64/bin/python.exe tests/run_gui.py` from PowerShell. The harness opens real GTK dialogs and uses temporary data. Python is needed only for this test runner, not the application.
 
@@ -36,13 +36,13 @@ Admitted patients appear red, allergies orange, and patients with unpaid bills b
 
 All monetary values use RWF, rounded to two decimal places. Ward daily rates are General 20,000, ICU 80,000, Maternity 35,000 and Paediatric 25,000. Public insurance covers 50%, Private 80%, and None 0%. A discount of 5–20% applies to the patient's amount after insurance; another discount replaces the previous one rather than stacking. Paid bills cannot be discounted or paid again.
 
-The PDF does not specify ward capacities. This implementation uses **20 General, 10 ICU, 15 Maternity and 15 Paediatric beds**; change `ward_capacity` in `src/admissions/admissions.c` if the lecturer supplies different capacities. A stay uses elapsed calendar days: same-day discharge is zero days. Appointment slots start hourly from 08:00 through 17:00 inclusive. Report appointment totals exclude cancelled appointments. Revenue means paid patient amounts; insurance coverage is reported separately across all bills. Diagnosis and busiest-doctor ties select the first recorded entry.
+The PDF does not specify ward capacities. This implementation uses **20 General, 10 ICU, 15 Maternity and 15 Paediatric beds**; change `ward_capacity` in `src/admissions.c` if the lecturer supplies different capacities. A stay uses elapsed calendar days: same-day discharge is zero days. Appointment slots start hourly from 08:00 through 17:00 inclusive. Report appointment totals exclude cancelled appointments. Revenue means paid patient amounts; insurance coverage is reported separately across all bills. Diagnosis and busiest-doctor ties select the first recorded entry.
 
 The fixed record limit is 1,000 per entity and 10,000 history entries. A full history prevents further mutations, preserving the audit trail. IDs of removed people are retained and cannot be reused. Patient/doctor removal hides their active listing while preserving historical relationships. Scheduled appointments must be cancelled before removing either person.
 
 ## Storage and recovery
 
-Every successful operation saves immediately. Failed saves restore the in-memory snapshot, and no success is reported. File operations and exports live in `src/storage/storage.c`.
+Every successful operation saves immediately. Failed saves restore the in-memory snapshot, and no success is reported. File operations and exports live in `src/storage.c`.
 
 Each save creates `data/generation-<UUID>/` containing `patients.dat`, `doctors.dat`, `appointments.dat`, `medical.dat`, `admissions.dat`, `bills.dat` and `history.dat`. Only after all seven files are written durably does an atomic replacement of `data/CURRENT` activate the new generation. This small extension to the requested data layout prevents inconsistent relationships after an interrupted save. Earlier generations remain available for recovery; they are not automatically deleted. Back up the complete `data/` folder. For a long-running installation, archive old generations while retaining CURRENT and its referenced folder.
 
@@ -53,16 +53,13 @@ On Windows, an operating-system mutex prevents two copies from writing the same 
 ## Structure and oral defense
 
 - `main.c` delegates to `app_run`; it contains no feature implementation.
-- `include/` defines shared structures, constants and application context.
-- `src/app/` owns application lifetime, the window, sidebar and page dispatch.
-- Each feature folder owns its business logic and GTK form/table/view files. Matching headers stay beside sources. Business logic does not include GTK headers.
-- `src/storage/` performs persistent file I/O and text exports.
-- `src/utils/` supplies shared validation, date arithmetic, dialogs, form widgets and tables.
-- `assets/css/` holds GTK styling.
-- `data/` holds runtime records; `exports/` holds bill/report text files.
-- `tests/` contains executable regression tests, test descriptions and recorded results.
-- `docs/` contains architecture notes and the actual folder listing. `docs/screenshots/` is reserved for genuine application captures. The original assignment PDF is preserved separately from the project.
-- `build/` contains temporary objects, dependency files and test executables. `dist/windows/` holds the application executable.
+- `src/` contains one C file per main feature, plus application, storage and shared helpers. Forms, tables and business operations are grouped in the corresponding feature file.
+- `include/` contains five shared headers: constants, record models, business/storage APIs, application/UI APIs and utilities.
+- `assets/style.css` is the single GTK stylesheet.
+- `data/` retains CURRENT and all record generations; it is created on the first save in a new installation. `exports/bills/` and `exports/reports/` are created on demand.
+- `tests/` preserves regression tests and historical results. `docs/` explains architecture and the current file inventory.
+- `build/` is temporary and ignored. `dist/hospital.exe` is the final application executable.
+- `make source` creates `dist/hospital-source.tar.gz` without compiled outputs, runtime records, exports or editor settings. Existing data remains locally available and should be backed up separately.
 
 The `Store` owns fixed arrays of structures. Feature functions accept a pointer to that store and return success or failure with an error message. GTK callbacks use an `AppContext *` passed through signal user data; no global application state is necessary. Forms copy validated input into structures. Tables read those structures into GTK list models. Before a mutation, the interface takes a heap-allocated copy of the store for rollback; all allocations have explicit owners and are released.
 
