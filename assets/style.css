@@ -60,3 +60,35 @@ entry, textview { color: #183b46; }
 .metric-caption { color: #537078; font-size: 12px; }
 .metric-value { color: #0d6973; font-size: 19px; font-weight: bold; }
 .section-title { color: #123c46; font-size: 16px; font-weight: bold; }
+
+.login-card {
+    background: white;
+    border: 1px solid #dce9e9;
+    border-radius: 22px;
+    padding: 36px;
+    color: #123c46;
+}
+.login-brand { color: #167d8d; font-weight: bold; font-size: 12px; }
+.login-title { color: #123c46; font-weight: bold; font-size: 32px; }
+.login-subtitle { color: #537078; font-size: 15px; margin-bottom: 8px; }
+.login-card entry {
+    background: #ffffff;
+    color: #183b46;
+    border: 1px solid #dce9e9;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: none;
+}
+.login-card entry:focus { border-color: #167d8d; }
+.login-submit {
+    background: #123c46;
+    background-image: none;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    padding: 14px 22px;
+    box-shadow: none;
+}
+.login-submit:hover { background: #167d8d; }
+.login-error { color: #b03030; font-size: 13px; }

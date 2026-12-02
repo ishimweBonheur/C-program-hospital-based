@@ -36,6 +36,14 @@ The running old executable was preserved as `dist/hospital-previous.exe` because
 
 ## Using the application
 
+On first launch, create the hospital administrator account with your email and a password of at least 8 characters. Later launches require those credentials before hospital records are loaded. The sign-in screen uses the hospital's teal colors and a centered card layout. **Sign out** in the sidebar hides the system and returns to sign-in; closing that sign-in window exits the application. The local administrator account is configured separately; credentials are never included in the source code.
+
+The administrator account is stored separately in `config/admin.ini`, using a random 16-byte salt and PBKDF2-HMAC-SHA256 with 600,000 iterations. Back up `config/` together with `data/`; these local files are excluded from Git and source archives. This is local desktop authentication, not record encryption or Windows filesystem access control. An unreadable or damaged existing account blocks sign-in rather than offering to replace it. Five incorrect attempts disable submission for that login window. There is no email recovery service. Administrators manage accounts through the Users page.
+
+The **Users** sidebar link is available only to signed-in administrators. It lists every account with name, email, role, phone, status and last login, and supports searching. **Add user** creates an active Admin or Staff account with a password supplied by the administrator. Staff can use hospital features but cannot list or manage users; these permissions are checked in account operations as well as navigation. Select a user and choose **Grant access** or **Revoke access** to control future sign-ins. Administrators cannot revoke their own access. There is no self-registration for staff or automated email invitation. Existing single-administrator accounts remain compatible. Run `make users-gui-test` to verify the users list, search and staff restrictions with temporary accounts.
+
+OpenSSL development/runtime libraries are now required alongside GTK 3. Run `make auth-test` for credential validation checks and `make auth-gui-test` for automated first-time setup and incorrect/correct sign-in checks. These use temporary accounts and leave production records untouched. The GUI test saves `build/login-setup.png`. `--smoke-test` also requires sign-in; it cannot bypass authentication.
+
 1. Register patients with the Add patient form. IDs use letters, digits, underscores or hyphens. Required fields include birth date, contact information and address; allergies may be blank.
 2. Add doctors with a positive fee and at least one weekday checkbox.
 3. Schedule an appointment using existing patient and doctor IDs. The date must be today or later. Select an appointment row to cancel or complete it. Future appointments cannot be completed.

@@ -3,12 +3,14 @@
 #include <gtk/gtk.h>
 #include "models.h"
 #include "hospital.h"
+#include "auth.h"
 typedef struct
 {
     Store *store;
     GtkWidget *window, *content, *table;
     int page;
     gboolean smoke;
+    AuthUser session;
 } AppContext;
 int app_run(int argc, char **argv);
 void app_refresh(AppContext *ctx);
@@ -16,7 +18,8 @@ void admission_form_show(AppContext *ctx);
 void admissions_page(AppContext *ctx, GtkWidget *box);
 void discharge_form_show(AppContext *ctx);
 GtkWidget *sidebar_create(AppContext *ctx);
-extern const char *const page_names[9];
+extern const char *const page_names[10];
+void users_page(AppContext *ctx,GtkWidget *box);
 void window_activate(GtkApplication *app, gpointer data);
 void appointment_form_show(AppContext *ctx);
 void appointment_cancel_show(AppContext *ctx);

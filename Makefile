@@ -1,14 +1,27 @@
 CC = gcc
 .DEFAULT_GOAL := all
 PKG_CONFIG ?= pkg-config
-CPPFLAGS += -Iinclude $(shell $(PKG_CONFIG) --cflags gtk+-3.0)
+CPPFLAGS += -Iinclude $(shell $(PKG_CONFIG) --cflags gtk+-3.0 openssl)
 CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -g
-LDLIBS += $(shell $(PKG_CONFIG) --libs gtk+-3.0) -lm
+LDLIBS += $(shell $(PKG_CONFIG) --libs gtk+-3.0 openssl) -lm
 SOURCES := $(wildcard src/*.c)
 OBJECTS := $(patsubst %.c,build/%.o,$(SOURCES))
 TARGET := dist/hospital.exe
 .PHONY: all clean rebuild run test gui-test source
 .PHONY: report-test
+.PHONY: auth-test auth-gui-test users-gui-test
+build/test_auth.exe: build/tests/test_auth.o build/src/auth.o
+	$(CC) $^ $(LDLIBS) -o $@
+auth-test: build/test_auth.exe
+	./build/test_auth.exe
+build/test_login_ui.exe: build/tests/test_login_ui.o build/src/auth.o
+	$(CC) $^ $(LDLIBS) -o $@
+auth-gui-test: build/test_login_ui.exe
+	G_DEBUG=fatal-warnings ./build/test_login_ui.exe
+build/test_users_ui.exe: build/tests/test_users_ui.o $(OBJECTS)
+	$(CC) $^ $(LDLIBS) -o $@
+users-gui-test: build/test_users_ui.exe
+	G_DEBUG=fatal-warnings ./build/test_users_ui.exe
 build/test_reports.exe: build/tests/test_reports.o $(OBJECTS)
 	$(CC) $^ $(LDLIBS) -o $@
 report-test: all build/test_reports.exe

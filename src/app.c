@@ -1,6 +1,7 @@
 #include "hospital.h"
 #include "utils.h"
 #include "app.h"
+#include "auth.h"
 
 /* app */
 #include <string.h>
@@ -33,6 +34,12 @@ int app_run(int argc,char **argv) {
     AppContext ctx= {
         0
     };
+    if(!auth_login_show(&ctx.session)) {
+#ifdef G_OS_WIN32
+        CloseHandle(lock);
+#endif
+        return 0;
+    }
     ctx.store=g_new0(Store,1);
     if(argc==2&&!strcmp(argv[1],"--smoke-test")) {
         ctx.smoke=TRUE;
@@ -64,13 +71,31 @@ int app_run(int argc,char **argv) {
 }
 
 /* sidebar */
-const char *const page_names[9]= {
-    "Dashboard","Patients","Doctors","Appointments","Medical Records","Admissions","Billing","Activity History","Reports"
+const char *const page_names[10]= {
+    "Dashboard","Patients","Doctors","Appointments","Medical Records","Admissions","Billing","Activity History","Reports","Users"
 };
 static void navigate(GtkButton *button,gpointer data) {
     AppContext *ctx=data;
     ctx->page=GPOINTER_TO_INT(g_object_get_data(G_OBJECT(button),"page"));
     app_refresh(ctx);
+}
+static void sign_out(GtkButton *button,gpointer data) {
+    (void)button;
+    AppContext *ctx=data;
+    gtk_widget_hide(ctx->window);
+    memset(&ctx->session,0,sizeof ctx->session);
+    if(auth_login_show(&ctx->session)) {
+        GtkWidget *layout=gtk_widget_get_parent(ctx->content);
+        GList *children=gtk_container_get_children(GTK_CONTAINER(layout));
+        gtk_widget_destroy(children->data);g_list_free(children);
+        GtkWidget *sidebar=sidebar_create(ctx);
+        gtk_box_pack_start(GTK_BOX(layout),sidebar,FALSE,FALSE,0);
+        gtk_box_reorder_child(GTK_BOX(layout),sidebar,0);
+        gtk_widget_show_all(sidebar);
+        ctx->page=0;
+        app_refresh(ctx);
+        gtk_widget_show(ctx->window);
+    } else gtk_widget_destroy(ctx->window);
 }
 GtkWidget *sidebar_create(AppContext *ctx) {
     GtkWidget *sidebar=gtk_box_new(GTK_ORIENTATION_VERTICAL,8);
@@ -79,18 +104,25 @@ GtkWidget *sidebar_create(AppContext *ctx) {
     GtkWidget *brand=gtk_label_new("HOSPITAL SYSTEM");
     gtk_style_context_add_class(gtk_widget_get_style_context(brand),"brand");
     gtk_box_pack_start(GTK_BOX(sidebar),brand,FALSE,FALSE,25);
-    for(int i=0;i<9;i++) {
+    for(int i=0;i<10;i++) {
+        if(i==9&&strcmp(ctx->session.role,"Admin"))continue;
         GtkWidget *button=gtk_button_new_with_label(page_names[i]);
         gtk_style_context_add_class(gtk_widget_get_style_context(button),"nav-button");
         g_object_set_data(G_OBJECT(button),"page",GINT_TO_POINTER(i));
         g_signal_connect(button,"clicked",G_CALLBACK(navigate),ctx);
         gtk_box_pack_start(GTK_BOX(sidebar),button,FALSE,FALSE,0);
     }
+    GtkWidget *logout=gtk_button_new_with_label("Sign out");
+    gtk_style_context_add_class(gtk_widget_get_style_context(logout),"nav-button");
+    g_signal_connect(logout,"clicked",G_CALLBACK(sign_out),ctx);
+    gtk_box_pack_end(GTK_BOX(sidebar),logout,FALSE,FALSE,0);
     return sidebar;
 }
 
 /* window */
 void app_refresh(AppContext *ctx) {
+    if(ctx->page<0||ctx->page>9)ctx->page=0;
+    if(ctx->page==9&&(!ctx->session.authenticated||strcmp(ctx->session.role,"Admin")))ctx->page=0;
     ctx->table=NULL;
     GList *children=gtk_container_get_children(GTK_CONTAINER(ctx->content));
     for(GList *l=children;l;l=l->next) gtk_widget_destroy(l->data);
@@ -100,7 +132,7 @@ void app_refresh(AppContext *ctx) {
     gtk_style_context_add_class(gtk_widget_get_style_context(title),"page-title");
     gtk_box_pack_start(GTK_BOX(ctx->content),title,FALSE,FALSE,0);
     void (*pages[])(AppContext *,GtkWidget *)= {
-        dashboard_page,patients_page,doctors_page,appointments_page,medical_page,admissions_page,billing_page,history_page,reports_page
+        dashboard_page,patients_page,doctors_page,appointments_page,medical_page,admissions_page,billing_page,history_page,reports_page,users_page
     };
     pages[ctx->page](ctx,ctx->content);
     gtk_widget_show_all(ctx->content);
