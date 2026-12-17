@@ -1,0 +1,12 @@
+HOSPITAL PATIENT MANAGEMENT SYSTEM
+Bill BILL0001 | Patient P001
+
+Consultations: RWF 10000.00
+Ward charges: RWF 0.00
+Medicines: RWF 5000.00
+Laboratory: RWF 3000.00
+Total: RWF 18000.00
+Insurance (Public): RWF 9000.00
+Discount: 0.00% (None)
+Patient payable: RWF 9000.00
+Status: Unpaid

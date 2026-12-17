@@ -1,0 +1,61 @@
+HOSPITAL MANAGEMENT | SUMMARY REPORT
+============================================================
+Generated: 2026-12-02 | Currency: RWF
+
+PATIENT STATISTICS
+------------------------------------------------------------
+Total patients: 2
+Outpatients: 1
+Admitted: 0
+Discharged: 1
+
+APPOINTMENT STATISTICS
+------------------------------------------------------------
+Appointments today: 2
+Appointments this month: 2
+Scheduled: 0 | Completed: 2 | Cancelled: 1
+Daily/monthly totals exclude cancelled appointments.
+
+BED OCCUPANCY
+------------------------------------------------------------
+General                0 /  20 beds      0.0%
+ICU                    0 /  10 beds      0.0%
+Maternity              0 /  15 beds      0.0%
+Paediatric             0 /  15 beds      0.0%
+Total: 0 / 60 beds (0.0%)
+
+FINANCIAL SUMMARY
+------------------------------------------------------------
+Revenue collected                  RWF               0.00
+Outstanding bills                  RWF            8100.00
+Patient payable total              RWF            8100.00
+Paid bills: 0 | Unpaid bills: 1
+
+INSURANCE COVERAGE (ALL BILLS)
+------------------------------------------------------------
+None                               RWF               0.00
+Public                             RWF            9000.00
+Private                            RWF               0.00
+Total insurance coverage           RWF            9000.00
+
+REVENUE BY PAYMENT MONTH
+------------------------------------------------------------
+2026-07                            RWF               0.00
+2026-08                            RWF               0.00
+2026-09                            RWF               0.00
+2026-10                            RWF               0.00
+2026-11                            RWF               0.00
+2026-12                            RWF               0.00
+Payment date unavailable           RWF               0.00
+Undated payments are included in total revenue, excluded from trend.
+
+CLINICAL AND DOCTOR INSIGHTS
+------------------------------------------------------------
+Most common diagnosis: Mild hypertension (1 visits)
+Busiest doctor: ishimwe bonheur (1 appointments)
+Ties use the first recorded entry. Doctor totals exclude cancellations.
+
+APPOINTMENTS PER DOCTOR (ALL DATES)
+------------------------------------------------------------
+D01 | ishimwe bonheur: 1
+D002 | DR.Alice: 1
